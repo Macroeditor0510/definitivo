@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>BASE VZX C#</AssemblyName>
+    <RootNamespace>VZXESP</RootNamespace>
+    <Title>BASE VZX C#</Title>
+    <Product>BASE VZX C#</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Update="MainForm.Credits.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Update="MainForm.Credits.resx">
+      <ManifestResourceName>VZXESP.Credits</ManifestResourceName>
+    </EmbeddedResource>
+    <NativeSource Include="Native\*.cpp;Native\*.hpp" />
+    <EmbeddedResource Include="Native\bin\CompactMemory.dll" LogicalName="VZXESP.CompactMemory.dll" />
+  </ItemGroup>
+  <Target Name="BuildMemoryBackend" BeforeTargets="PrepareForBuild" Inputs="@(NativeSource);Native\build.cmd" Outputs="$(MSBuildProjectDirectory)\Native\bin\CompactMemory.dll">
+    <Exec Command="&quot;$(MSBuildProjectDirectory)\Native\build.cmd&quot;" />
+  </Target>
+</Project>
